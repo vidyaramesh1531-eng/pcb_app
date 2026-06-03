@@ -1,0 +1,55 @@
+LLC Resonant Converter Notes
+
+Step 4: Voltage Gain Verification
+- Kmax = 1.091 is greater than Mmax = 1.053
+- No need for tuning the m value
+
+Gain formulas:
+K0.1(fx) = f_x^2*(m-1) / sqrt( (m*f_x^2 -1)^2 + f_x^2*(f_x^2 -1)^2*(m-1)^2 * Q_0^2 )
+K0.2(fx) = ...
+K0.4(fx) = ...
+K0.5(fx) = ...
+
+Step 5: Resonant Component Calculations
+- R_ac_min = 10.808 Ω
+- C_r = 29.452 nF
+- L_r = 0.86 µH
+
+Transformer / Magnetics
+- Lp_meas = 1.759 µH
+- Llk = 0.81 µH
+- k = 0.735
+- Lm_calc = 1.292 µH
+- Lr1 = 0.467 µH
+- Cr_real = 54.242 nF
+- f_real = 1.282 MHz
+- m_cal = 3.767
+
+Sweep examples:
+- 1 MHz → 2 MHz: C = 14.726 nF, L = 0.43 µH
+- 1 MHz → 3 MHz: C = 9.817 nF, L = 0.287 µH
+
+Output voltage example:
+- Lm1 = 1.86 µH
+- Lr1 = 1 µH
+- Cr1 = 44 nF
+- m1 = 2.86
+
+Load and Q values:
+- R_l1 = 0.048 Ω → R_ac1 = 10.808 Ω
+- R_l2 = 0.064 Ω → R_ac2 = 14.41 Ω
+- R_l3 = 0.096 Ω
+- Q1 = 0.441, Q2 = 0.331, Q3 = 0.221
+
+Transformer currents:
+- Vin_min = 380 V, D_max = 0.5, n ≈ 16, Vout = 12 V
+- I_out1 = 62.5 A
+- I_spk ≈ 98.125 A
+- I_rms ≈ 49.063 A
+
+Capacitor selection:
+- Part: GRM32D5C2J123FWA1L
+- Capacitance: 0.012 µF
+- Voltage rating: 630 VDC
+- Dielectric: C0G (NP0)
+- Tolerance: 1%

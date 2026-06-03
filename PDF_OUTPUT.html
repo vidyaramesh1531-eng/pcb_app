@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>LLC Design - Extracted</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family: Arial, Helvetica, sans-serif;background:#f6f8fb;color:#111;margin:24px}
+    .container{max-width:980px;margin:0 auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    h1{color:#0a5cc9}
+    h2{color:#1976d2}
+    pre{background:#f3f7fb;padding:12px;border-radius:6px;overflow:auto}
+    .value{color:#0b7a3b;font-weight:bold}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:8px;text-align:left;border-bottom:1px solid #eee}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>LLC Resonant Converter - Extracted Notes</h1>
+    <p>This page contains the best-effort extraction of the scanned design notes you provided. Verify numeric values against the original PDF.</p>
+
+    <h2>Step 4 — Voltage Gain Verification</h2>
+    <p><strong>Kmax</strong> = <span class="value">1.091</span> &gt; <strong>Mmax</strong> = <span class="value">1.053</span></p>
+    <p><em>No need for tuning the m value</em></p>
+
+    <h3>Gain formulas</h3>
+    <pre>K0.1(fx) = f_x^2*(m-1) / sqrt( (m*f_x^2 -1)^2 + f_x^2*(f_x^2 -1)^2*(m-1)^2 * Q_0^2 )
+K0.2(fx) = ... (similar)
+K0.4(fx) = ...
+K0.5(fx) = ...
+    </pre>
+
+    <h2>Step 5 — Resonant Component Calculations</h2>
+    <table>
+      <tr><th>Parameter</th><th>Value (example)</th></tr>
+      <tr><td>R_ac_min (reflected load)</td><td class="value">10.808 &Omega;</td></tr>
+      <tr><td>Resonant Capacitor C_r</td><td class="value">29.452 nF</td></tr>
+      <tr><td>Resonant Inductor L_r</td><td class="value">0.86 &mu;H</td></tr>
+    </table>
+
+    <h2>Transformer / Magnetics</h2>
+    <ul>
+      <li>Measured primary Lp = <span class="value">1.759 &mu;H</span></li>
+      <li>Primary leakage Llk = <span class="value">0.81 &mu;H</span></li>
+      <li>Coupling k = <span class="value">0.735</span></li>
+      <li>Lm_calc = <span class="value">1.292 &mu;H</span></li>
+      <li>Lr1 = <span class="value">0.467 &mu;H</span></li>
+      <li>Cr_real = <span class="value">54.242 nF</span></li>
+      <li>f_real = <span class="value">1.282 MHz</span></li>
+      <li>m_cal = <span class="value">3.767</span></li>
+    </ul>
+
+    <h2>Sweep examples</h2>
+    <p>If sweeping 1 MHz → 2 MHz (Lm fixed = 6.02e-6 H):</p>
+    <ul>
+      <li>C@2MHz = <span class="value">14.726 nF</span></li>
+      <li>L@2MHz = <span class="value">0.43 &mu;H</span></li>
+    </ul>
+    <p>If sweeping 1 MHz → 3 MHz:</p>
+    <ul>
+      <li>C@3MHz = <span class="value">9.817 nF</span></li>
+      <li>L@3MHz = <span class="value">0.287 &mu;H</span></li>
+    </ul>
+
+    <h2>Output voltage example</h2>
+    <p>Lm1 = <span class="value">1.86 &mu;H</span>, Lr1 = <span class="value">1 &mu;H</span>, Cr1 = <span class="value">44 nF</span></p>
+    <p>m1 = <span class="value">2.86</span></p>
+
+    <h2>Load and Q values</h2>
+    <ul>
+      <li>R_l1 = 0.048 &Omega; (100% load) → R_ac1 = 10.808 &Omega;</li>
+      <li>R_l2 = 0.064 &Omega; (75% load) → R_ac2 = 14.41 &Omega;</li>
+      <li>R_l3 = 0.096 &Omega; (50% load)</li>
+      <li>Q1 = 0.441, Q2 = 0.331, Q3 = 0.221</li>
+    </ul>
+
+    <h2>Transformer currents & turns (examples)</h2>
+    <p>Vin_min = 380 V, D_max = 0.5, n ≈ 16, Vout = 12 V</p>
+    <ul>
+      <li>Per-secondary I_out1 = 62.5 A</li>
+      <li>I_spk ≈ 98.125 A</li>
+      <li>I_rms ≈ 49.063 A</li>
+    </ul>
+
+    <h2>Capacitor selection</h2>
+    <p>Selected Cr part: <strong>GRM32D5C2J123FWA1L</strong></p>
+    <p>Capacitance: 0.012 uF, Voltage rating: 630 VDC, Dielectric: C0G (NP0), Tolerance: 1%</p>
+
+    <hr>
+    <p><em>Notes:</em> This HTML was generated from a best-effort transcription of scanned images you supplied. Numerical values should be cross-checked with the original PDF.</p>
+  </div>
+</body>
+</html>

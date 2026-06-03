@@ -1,0 +1,71 @@
+PCB LLC Design - Extracted Text (best-effort from scanned pages)
+
+Step 4: Voltage Gain Verification
+- We shall calculate the maximum gain reached at the minimum switching frequency for the Qmax condition or we can look it up from gain plot.
+- K_max = 1.091 is greater than M_max = 1.053
+- No need for tuning the m value
+
+Gain formulas (resonant tank voltage gain):
+K0.1(fx) = f_x^2*(m-1) / sqrt( (m*f_x^2 -1)^2 + f_x^2*(f_x^2 -1)^2*(m-1)^2 * Q_0^2 )
+K0.2(fx) = ... (similar with Q_1)
+K0.4(fx) = ...
+K0.5(fx) = ...
+
+Example computed values (from scanned notes):
+- Kmax = 1.091
+- Mmax = 1.053
+
+Step 5: Calculating Resonant Components Values
+- Reflected load at full load: R_ac_min = 8 * n^2 * Vout^2 / (pi^2 * Po) = 10.808 ohm
+- Resonant Capacitor: C_r = 1 / (fr * 2*pi * Q_max * R_ac_min) = 29.452 nF
+- Resonant inductor: L_r = 1 / ( (2*pi*fr)^2 * C_r ) = 0.86 uH
+
+Transformer / Magnetics
+- Measured primary inductance Lp_meas = 1.759 uH
+- Primary leakage inductance Llk = 0.81 uH
+- Coupling coefficient k = sqrt(1 - Llk/Lp_meas) = 0.735
+- Calculated magnetizing inductance Lm_calc = k * Lp_meas = 1.292 uH
+- Calculated resonant inductance Lr1 = (1 - k) * Lp_meas = 0.467 uH
+- Calculated resonant capacitance Cr_real = 1 / ( (2*pi*fr)^2 * Lr1 ) = 54.242 nF
+- Board resonant capacitance Cr_board = 33 nF
+- f_real = 1 / (2*pi*sqrt(Lr1 * Cr_board)) = 1.282 MHz
+
+Resonant ratio m_cal = (Lm_calc + Lr1) / Lr1 = 3.767
+
+Sweep examples:
+- If sweep 1 MHz to 2 MHz (Lm fixed = 6.02e-6 H)
+  - At 2 MHz: C = 14.726 nF, L = 0.43 uH
+- If sweep 1 MHz to 3 MHz:
+  - At 3 MHz: C = 9.817 nF, L = 0.287 uH
+
+Output voltage calculation based Lm, Lr and Cr
+- Example values shown: Lm1 = 1.86 uH, Lr1 = 1 uH, Cr1 = 44 nF
+- m1 = (Lm1 + Lr1) / Lr1 = 2.86
+
+Load resistance and reflected loads
+- R_l1 = 0.048 ohm (load 100% 3000W) -> R_ac1 = 10.808 ohm
+- R_l2 = 0.064 ohm (load 75% 2250W) -> R_ac2 = 14.41 ohm
+- R_l3 = 0.096 ohm (load 50% 1500W)
+
+Quality factors (examples):
+- Q1 = 0.441
+- Q2 = 0.331
+- Q3 = 0.221
+- Q_max = 0.5
+
+Converter gain forms for different Q curves and load points are shown in the scanned figures.
+
+Transformer currents and turns
+- Example calculations: Vin_min = 380 V, D_max = 0.5, n = 16.667 (~16), Vout = 12 V
+- Per-secondary winding current I_out1 = I_out / 4 = 62.5 A
+- Peak secondary current I_spk approx = I_out * pi / 2 = 98.125 A
+- RMS secondary current approx = I_out * pi / 4 = 49.063 A
+
+Capacitor ratings (example selection):
+- Selected Cr part: GRM32D5C2J123FWA1L
+- Capacitance: 0.012 uF (12 nF)
+- Voltage rating DC: 630 VDC
+- Dielectric: C0G (NP0)
+- Tolerance: 1%
+
+Notes: This extraction is best-effort from scanned images you provided. Numerical values were taken from legible portions of the scans; confirm against the original PDF for precision.

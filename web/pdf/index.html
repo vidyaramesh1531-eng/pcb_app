@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Extracted LLC Report</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f6f8fb;color:#111;margin:24px}
+    .container{max-width:900px;margin:0 auto;background:#fff;padding:24px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,0.08)}
+    h1{color:#0a5cc9;margin-bottom:12px}
+    h2{color:#1976d2;margin-top:28px}
+    p,li{line-height:1.6;font-size:15px}
+    pre{background:#eef5ff;padding:14px;border-radius:10px;overflow:auto}
+    ul{margin:0;padding-left:20px}
+    .note{color:#555;font-size:14px;margin-top:24px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>LLC Resonant Converter Notes</h1>
+    <p>This page contains the extracted design notes from the scanned pages. Verify all numeric values against the original document.</p>
+    <h2>Step 4 — Voltage Gain Verification</h2>
+    <p><strong>Kmax</strong> = 1.091 is greater than <strong>Mmax</strong> = 1.053.</p>
+    <p><em>No need for tuning the m value.</em></p>
+    <h3>Gain formulas</h3>
+    <pre>K0.1(fx) = f_x^2*(m-1) / sqrt( (m*f_x^2 -1)^2 + f_x^2*(f_x^2 -1)^2*(m-1)^2 * Q_0^2 )
+K0.2(fx) = ...
+K0.4(fx) = ...
+K0.5(fx) = ...</pre>
+    <h2>Step 5 — Resonant Component Calculations</h2>
+    <ul>
+      <li>R_ac_min = 10.808 Ω</li>
+      <li>C_r = 29.452 nF</li>
+      <li>L_r = 0.86 μH</li>
+    </ul>
+    <h2>Transformer / Magnetics</h2>
+    <ul>
+      <li>Measured primary Lp = 1.759 μH</li>
+      <li>Primary leakage Llk = 0.81 μH</li>
+      <li>Coupling k = 0.735</li>
+      <li>Lm_calc = 1.292 μH</li>
+      <li>Lr1 = 0.467 μH</li>
+      <li>Cr_real = 54.242 nF</li>
+      <li>f_real = 1.282 MHz</li>
+      <li>m_cal = 3.767</li>
+    </ul>
+    <h2>Sweep examples</h2>
+    <ul>
+      <li>1 MHz → 2 MHz: C = 14.726 nF, L = 0.43 μH</li>
+      <li>1 MHz → 3 MHz: C = 9.817 nF, L = 0.287 μH</li>
+    </ul>
+    <h2>Output voltage example</h2>
+    <ul>
+      <li>Lm1 = 1.86 μH</li>
+      <li>Lr1 = 1 μH</li>
+      <li>Cr1 = 44 nF</li>
+      <li>m1 = 2.86</li>
+    </ul>
+    <h2>Load and Q values</h2>
+    <ul>
+      <li>R_l1 = 0.048 Ω (100% load) → R_ac1 = 10.808 Ω</li>
+      <li>R_l2 = 0.064 Ω (75% load) → R_ac2 = 14.41 Ω</li>
+      <li>R_l3 = 0.096 Ω (50% load)</li>
+      <li>Q1 = 0.441</li>
+      <li>Q2 = 0.331</li>
+      <li>Q3 = 0.221</li>
+    </ul>
+    <h2>Transformer currents & turns</h2>
+    <ul>
+      <li>Vin_min = 380 V, D_max = 0.5, n ≈ 16, Vout = 12 V</li>
+      <li>Per-secondary I_out1 = 62.5 A</li>
+      <li>I_spk ≈ 98.125 A</li>
+      <li>I_rms ≈ 49.063 A</li>
+    </ul>
+    <h2>Capacitor selection</h2>
+    <ul>
+      <li>Selected Cr part: GRM32D5C2J123FWA1L</li>
+      <li>Capacitance: 0.012 μF</li>
+      <li>Voltage rating: 630 VDC</li>
+      <li>Dielectric: C0G (NP0)</li>
+      <li>Tolerance: 1%</li>
+    </ul>
+    <p class="note">This content is a best-effort transcription of the scanned pages you provided. Confirm all values against the original source.</p>
+  </div>
+</body>
+</html>
